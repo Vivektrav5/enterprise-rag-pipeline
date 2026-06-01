@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  rag-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - EMBED_BACKEND=local
+      - LLM_PROVIDER=openai
+      - LLM_MODEL=gpt-4o
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - INDEX_PATH=data/faiss.index
+      - TOP_K=5
+    volumes:
+      - ./data:/app/data   # persist the FAISS index across restarts
+    restart: unless-stopped
